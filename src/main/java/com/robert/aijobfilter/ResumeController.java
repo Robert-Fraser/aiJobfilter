@@ -19,7 +19,7 @@ public class ResumeController {
 	@PostMapping("/process")
 	public ResponseEntity<String> processResume(@RequestBody ResumeRequest request) {
 		resumeService.process(request);
-		return ResponseEntity.ok("Text Entered");
+		return ResponseEntity.ok("Resume Processed");
 	}
 
 //	@GetMapping("/resumeSkills")
