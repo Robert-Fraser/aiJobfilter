@@ -1,5 +1,5 @@
 import JobForm from './components/JobForm';
-
+import ResumeForm from './components/ResumeForm';
 
 
 export default function App() {
@@ -8,6 +8,7 @@ export default function App() {
     <div>
       <h1>AI Job Filter</h1>
       <JobForm />
+      <ResumeForm />
     </div>
   );
 }
