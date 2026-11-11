@@ -40,6 +40,11 @@ public class Job {
 		return rawJob;
 	}
 
+	public int getJobId() {
+		return jobId;
+	}
+
+
 	public List<String> getSkills() {
 		return skills;
 	}
