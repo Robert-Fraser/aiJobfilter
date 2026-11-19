@@ -46,7 +46,11 @@ public class Resume {
 	public void setSkills(List<String> skills) {
 		this.skills = skills;
 	}
+	
 
+	public int getResumeId() {
+		return resumeId;
+	}
 	public List<String> getSkills() {
 		return skills;
 	}

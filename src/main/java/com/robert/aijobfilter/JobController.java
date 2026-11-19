@@ -14,9 +14,12 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/job")
 public class JobController {
 	private final JobService jobService;
+	private final JobRepository jobRepository;
 	
-	public JobController(JobService jobService) {
+	public JobController(JobService jobService, JobRepository jobRepository) {
 		this.jobService = jobService;
+		this.jobRepository = jobRepository;
+		
 	}
 	
 	@PostMapping("/process")
@@ -27,10 +30,10 @@ public class JobController {
 	
 	@GetMapping("/jobList")
 	public List<Map<String, Object>> listJobs(){
-		return JobRepository.findAll().stream()
-				.map(j -> Map.<String, Object>of(
-						"jobId", j.getJobId(),
-						"preview", j.getRawJob().substring(0, Math.min(80, j.getRawJob().length()))
+		return jobRepository.findAll().stream()
+				.map(job -> Map.<String, Object>of(
+						"jobId", job.getJobId(),
+						"preview", job.getRawJob().substring(0, Math.min(80, job.getRawJob().length()))
 						))
 						.toList();
 				

@@ -1,16 +1,29 @@
 import JobForm from './components/JobForm';
 import ResumeForm from './components/ResumeForm';
-import MatchForm from './components/MatchForm'
+import MatchForm from './components/MatchForm';
+import Dashboard from './components/Dashboard';
+import { useState } from "react";
 
 export default function App() {
-  
+  const[jobId, setJobId] = useState(null);
+  const[resumeId, setResumeId] = useState(null);
+  const[refreshKey, setRefreshKey] = useState(0);
+  const increase = () => setRefreshKey((key) => key + 1);
+
   return(
     <div>
       <h1>AI Job Filter</h1>
       
-      <JobForm />
-      <ResumeForm />
-      <MatchForm />
+      <JobForm onSaved={increase} />
+      <ResumeForm onSaved={increase} />
+      <Dashboard 
+        refreshKey={refreshKey}
+        onSelect={(job, resume) => {
+          setJobId(job);
+          setResumeId(resume);
+        }}
+      />
+      <MatchForm jobId={jobId} resumeId={resumeId} />
     </div>
   );
 }
