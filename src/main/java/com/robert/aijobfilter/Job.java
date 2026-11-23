@@ -28,7 +28,7 @@ public class Job {
 //	
 //		this.rawJob = rawJob;
 //	}
-//	
+	public Job() {}
 	public Job( String rawJob, List<String> skills) {
 
 		this.rawJob = rawJob;

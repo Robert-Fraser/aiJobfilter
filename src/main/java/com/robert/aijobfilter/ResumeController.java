@@ -35,11 +35,14 @@ public class ResumeController {
 						"resumeId", resume.getResumeId(),
 						"preview", resume.getRawResume().substring(0, Math.min(80, resume.getRawResume().length()))
 						))
+						.toList();
+		
+	}
 				//we use "Math.min" to choose the smaller of the values. either an 80 character string, or the whole string
 				//if its less than 80
 				//if we just use "80" without using math.min and the ("rawResume" > 80) we will get an out of bounds exception
-						.toList();
-	}
+
+	
 
 //	@GetMapping("/resumeSkills")
 //	public ResponseEntity<List<String>> getSkills(@RequestBody Resume resume) {
