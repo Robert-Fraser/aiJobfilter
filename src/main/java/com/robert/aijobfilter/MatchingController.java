@@ -22,9 +22,9 @@ public class MatchingController {
 //	
 //}
 	@GetMapping("/ListScore")
-	public ResponseEntity<MatchResponse> matchSkills(@RequestParam int jobId, @RequestParam int resumeId){
-		MatchResponse matchResponse = matchingService.matchService(jobId, resumeId);
-		return ResponseEntity.ok(matchResponse);
+	public ResponseEntity<MatchResult> matchSkills(@RequestParam int jobId, @RequestParam int resumeId){
+		MatchResult matchResult = matchingService.matchService(jobId, resumeId);
+		return ResponseEntity.ok(matchResult);
 		
 	}
 
