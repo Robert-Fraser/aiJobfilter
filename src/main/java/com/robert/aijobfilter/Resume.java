@@ -34,7 +34,7 @@ public class Resume {
 //		
 //		this.rawResume = rawResume;
 //	}
-	public Resume() {}
+	
 	public Resume(String rawResume, List<String> skills) {
 		
 		this.rawResume = rawResume;
