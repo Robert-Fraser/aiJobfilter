@@ -24,19 +24,24 @@ export default function Dashboard({ refreshKey, onSelect }){
     return(
         <div>
             <h2>Jobs</h2>
+            <div style={{ maxHeight: 250, overflowY: "auto", border: "1px solid #444", padding: 8 }}>
             {jobs.map((job) => (
              <label key={job.jobId} style={{display: "block"}}>
                 <input type="radio" name="job" onChange={() => setJobId(job.jobId)}/>
                 #{job.jobId}: {job.preview}
              </label>   
+             
             ))}
+            </div>
             <h2>Resumes</h2>
+            <div style={{ maxHeight: 250, overflowY: "auto", border: "1px solid #444", padding: 8}}>
             {resumes.map((resume) => (
            <label key={resume.resumeId} style={{display:"block"}}>
              <input type="radio" name="resume" onChange={() => setResumeId(resume.resumeId)}/>
               #{resume.resumeId}: {resume.preview}
               </label>
             ))}
+            </div>
         </div>
     );
 }
