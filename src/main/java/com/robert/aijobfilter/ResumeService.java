@@ -29,6 +29,11 @@ public class ResumeService {
 		return new ResumeResponse("Resume recieved");
 	}
 
+	public void delete(int id) {
+		resumeRepository.deleteById(id);
+		
+	}
+
 //	public List<String> parseSkill(Resume resume) {
 //		
 //		List<String> skills = SkillHelper.getSkills(resume.getRawResume());

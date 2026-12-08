@@ -37,6 +37,10 @@ public class JobService {
 		return new JobResponse("Job Processed");
 
 	}
+	public void delete(int id) {
+		jobRepository.deleteById(id);
+		
+	}
 
 //	public List<String> parseSkill(Job job) {
 //		List<String> skills = SkillHelper.getSkills(job.getRawJob());

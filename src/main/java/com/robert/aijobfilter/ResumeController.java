@@ -42,7 +42,11 @@ public class ResumeController {
 				//if its less than 80
 				//if we just use "80" without using math.min and the ("rawResume" > 80) we will get an out of bounds exception
 
-	
+	@DeleteMapping("/delete/{id}")
+	public ResponseEntity<String> deleteResume(int id){
+		resumeService.delete(id);
+		return ResponseEntity.ok("Resume Deleted");
+	}
 
 //	@GetMapping("/resumeSkills")
 //	public ResponseEntity<List<String>> getSkills(@RequestBody Resume resume) {
