@@ -4,7 +4,9 @@ import java.util.List;
 import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -38,12 +40,13 @@ public class ResumeController {
 						.toList();
 		
 	}
+
 				//we use "Math.min" to choose the smaller of the values. either an 80 character string, or the whole string
 				//if its less than 80
 				//if we just use "80" without using math.min and the ("rawResume" > 80) we will get an out of bounds exception
 
 	@DeleteMapping("/delete/{id}")
-	public ResponseEntity<String> deleteResume(int id){
+	public ResponseEntity<String> deleteResume(@PathVariable int id){
 		resumeService.delete(id);
 		return ResponseEntity.ok("Resume Deleted");
 	}

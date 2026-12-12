@@ -40,6 +40,7 @@ public class JobController {
 						.toList();
 				
 	}
+	
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> deleteJob(@PathVariable int id){
 		jobService.delete(id);
