@@ -14,10 +14,11 @@ export default function App() {
     <div>
       <h1>AI Job Filter</h1>
       
-      {/* <JobForm onSaved={increase} /> */}
+      <div style={{display: "flex"}}>
       <JobForm onJobProcessed={() => setRefreshKey(prev => prev + 1)}/>
-      {/* <ResumeForm onSaved={increase} /> */}
+      
       <ResumeForm onResumeProcessed={() => setRefreshKey(prev => prev + 1)}/>
+      </div>
       <Dashboard 
         refreshKey={refreshKey}
         onSelect={(job, resume) => {

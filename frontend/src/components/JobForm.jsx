@@ -28,13 +28,25 @@ try{
   }
 }
   return(
-    <div>
+    <div style={{flex: 1}}>
+
     <form onSubmit={jobTextHandler}>
+
+      
+
+      <div>
       <textarea value={jobText} onChange={(submission) => setJobText(submission.target.value)} rows={10} /> 
-      <button style={{width: "5vw"}} type = "submit" disabled={loading || !jobText.trim}>
+      </div>
+      
+      <div>
+      <button style={{width: "12vw"}} type = "submit" disabled={loading || !jobText.trim}>
         {loading ? "Processing..." : "Process Job   "} 
         
       </button>
+      </div>
+
+      
+
       {error && <p>{error}</p>} 
       {result && <p>{result}</p>}
       

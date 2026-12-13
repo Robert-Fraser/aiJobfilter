@@ -29,13 +29,23 @@ export default function ResumeForm({onResumeProcessed}){
 
     }
     return(
-    <div>
+    <div style={{flex: 1}}>
+    
     <form onSubmit={resumeTextHandler}>
+        
+
+        <div>
         <textarea value={resumeText} onChange={(submission) => setResumeText(submission.target.value)} rows={10} />
-        <button style={{width: "5vw"}} type = "submit" disabled={loading || !resumeText.trim}>
+        </div>
+        
+        <div>
+        <button style={{width: "12vw"}} type = "submit" disabled={loading || !resumeText.trim}>
             {loading ? "Processing..." : "Process Resume"}
 
         </button>
+        </div>
+        
+        
         {error && <p>{error}</p>}
         {result && <p>{result}</p>}
 
