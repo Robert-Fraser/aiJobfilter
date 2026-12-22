@@ -2,7 +2,10 @@ import JobForm from './components/JobForm';
 import ResumeForm from './components/ResumeForm';
 import MatchForm from './components/MatchForm';
 import Dashboard from './components/Dashboard';
+import Repository from './components/Repository';
+import {BrowserRouter, Routes, Route, NavLink} from 'react-router';
 import { useState } from "react";
+
 
 export default function App() {
   const[jobId, setJobId] = useState(null);
@@ -11,13 +14,20 @@ export default function App() {
   const increase = () => setRefreshKey((key) => key + 1);
 
   return(
+    <BrowserRouter>
     <div>
-      <h1>AI Job Filter</h1>
-      
+    <h1>AI Job Filter</h1>
+      <nav>
+        <NavLink to="/">DashBoard</NavLink>{'  |  '}
+        <NavLink to="/repository">Repository</NavLink>
+      </nav>
+    <Routes>
+    <Route path="/" element={
+      <>
       <div style={{display: "flex"}}>
-      <JobForm onJobProcessed={() => setRefreshKey(prev => prev + 1)}/>
+      <JobForm onJobProcessed={increase}/>
       
-      <ResumeForm onResumeProcessed={() => setRefreshKey(prev => prev + 1)}/>
+      <ResumeForm onResumeProcessed={increase}/>
       </div>
       <Dashboard 
         refreshKey={refreshKey}
@@ -27,7 +37,12 @@ export default function App() {
         }}
       />
       <MatchForm jobId={jobId} resumeId={resumeId} />
+      </>
+    }/> 
+    <Route path="/repository" element={<Repository refreshKey={refreshKey}/>}/> 
+    </Routes>
     </div>
+    </BrowserRouter>
   );
 }
 

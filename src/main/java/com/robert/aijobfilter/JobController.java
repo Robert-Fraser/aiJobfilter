@@ -41,6 +41,16 @@ public class JobController {
 				
 	}
 	
+	@GetMapping("/{id}")
+	public ResponseEntity<Map<String,Object>> getJob(@PathVariable int id){
+		return jobRepository.findById(id)
+				.map(job -> ResponseEntity.ok(Map.<String, Object>of(
+						"jobId", job.getJobId(),
+						"rawJob", job.getRawJob())))
+				.orElse(ResponseEntity.notFound().build());
+						
+	}
+	
 	@DeleteMapping("/delete/{id}")
 	public ResponseEntity<String> deleteJob(@PathVariable int id){
 		jobService.delete(id);

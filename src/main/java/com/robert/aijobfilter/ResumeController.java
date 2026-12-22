@@ -40,6 +40,14 @@ public class ResumeController {
 						.toList();
 		
 	}
+	@GetMapping("/{id}")
+	public ResponseEntity<Map<String,Object>> getResume(@PathVariable int id){
+		return resumeRepository.findById(id)
+				.map(resume -> ResponseEntity.ok(Map.<String,Object>of(
+						"resumeId", resume.getResumeId(),
+						"rawResume", resume.getRawResume())))
+				.orElse(ResponseEntity.notFound().build());
+	}
 
 				//we use "Math.min" to choose the smaller of the values. either an 80 character string, or the whole string
 				//if its less than 80
