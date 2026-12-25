@@ -6,13 +6,14 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ResumeService {
-	
+
 	private final ResumeRepository resumeRepository;
+
 	public ResumeService(ResumeRepository resumeRepository) {
-	
+
 		this.resumeRepository = resumeRepository;
 	}
-	
+
 	public ResumeResponse process(ResumeRequest request) {
 
 		String text = request.getResumeText();
@@ -21,7 +22,6 @@ public class ResumeService {
 		}
 
 		List<String> skills = SkillHelper.getSkills(text);
-		
 
 		Resume resume = new Resume(text, skills);
 		resumeRepository.save(resume);
@@ -31,13 +31,7 @@ public class ResumeService {
 
 	public void delete(int id) {
 		resumeRepository.deleteById(id);
-		
+
 	}
 
-//	public List<String> parseSkill(Resume resume) {
-//		
-//		List<String> skills = SkillHelper.getSkills(resume.getRawResume());
-//		resume.setSkills(skills);
-//		return skills;
-//	}
 }

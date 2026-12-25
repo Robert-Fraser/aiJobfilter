@@ -7,7 +7,7 @@ public class ApiError {
 	private int status;
 	private String error;
 	private String message;
-	
+
 	public ApiError(int status, String error, String message) {
 		super();
 		this.timestamp = LocalDateTime.now();
@@ -31,6 +31,5 @@ public class ApiError {
 	public String getMessage() {
 		return message;
 	}
-	
-	
+
 }

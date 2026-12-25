@@ -1,6 +1,5 @@
 package com.robert.aijobfilter;
 
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,20 +14,12 @@ public class MatchingController {
 	public MatchingController(MatchingService matchingService) {
 		this.matchingService = matchingService;
 	}
-//@GetMapping("/skillList")
-//public ResponseEntity<List<String>> matchSkills(@RequestParam("resumeSkills") List<String> resumeSkills, @RequestParam("jobSkills") List<String> jobSkills){
-//	List<String> skillList = SkillHelper.skillMatcher(resumeSkills, jobSkills);
-//	return ResponseEntity.ok(skillList);
-//	
-//}
+
 	@GetMapping("/ListScore")
-	public ResponseEntity<MatchResult> matchSkills(@RequestParam int jobId, @RequestParam int resumeId){
+	public ResponseEntity<MatchResult> matchSkills(@RequestParam int jobId, @RequestParam int resumeId) {
 		MatchResult matchResult = matchingService.matchService(jobId, resumeId);
 		return ResponseEntity.ok(matchResult);
-		
+
 	}
 
-
-
-	
 }

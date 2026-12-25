@@ -13,14 +13,8 @@ export default function Dashboard({ refreshKey, onSelect }){
         // that respoonse to set the job in the dashboard
         //same deal with the resumes 
 
-        // fetch("/api/resume/resumeList").then((response) => response.json()).then(setResumes);
-        fetch("/api/resume/resumeList")
-    .then((response) => response.json())
-    .then(data => {
-        console.log("Resume response:", data);
-        console.log("Is array:", Array.isArray(data));
-        setResumes(data);
-    });
+        fetch("/api/resume/resumeList").then((response) => response.json()).then(setResumes);
+   
     }, [refreshKey]); //causes list to reload after a successful POST
     useEffect(() => {
         onSelect(jobId, resumeId);
