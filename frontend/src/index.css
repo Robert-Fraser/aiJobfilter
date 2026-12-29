@@ -109,3 +109,29 @@ code {
   padding: 4px 8px;
   background: var(--code-bg);
 }
+
+.list {
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.card {
+  display: flex;
+  gap:12px;
+  align-items:flex-start;
+  text-align:left;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: #1f2028;
+  border: 1px solid #33343f;
+  border-radius:10px;
+  cursor: pointer;
+
+}
+.card:hover { border-color: #6b5b95; } /* changes the border color when hovering*/
+.card:has(input:checked){ /*When radio button is checked*/
+  border-color: #c084fc;
+  background: #2a2238;
+}
+.card input { margin-top: 5px; } 
+.card p { margin: 4px 0 0; color: #a1a1aa;}

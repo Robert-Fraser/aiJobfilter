@@ -54,31 +54,35 @@ export default function Dashboard({ refreshKey, onSelect }){
     return(
         <div >
             <div style={{display: "flex", gap: "20px"}}>
-            <div>
+            <div style={{flex: 1, minWidth: 0}}>
             <h2>Jobs</h2>
-            <div style={{ maxHeight: 250, overflowY: "auto", border: "1px solid #444", padding: 8, flex: 1 }}>
+            <div className="list">
             {jobs.map((job) => (
-             <label key={job.jobId} style={{display: "block"}}>
+             <label key={job.jobId} className="card">
                 <input type="radio" name="job" onChange={() => setJobId(job.jobId)}/>
-                #{job.jobId}: {job.preview}
-             </label>   
-             
+                <div>
+                <strong>Job #{job.jobId}</strong>
+                <p>{job.preview}...</p>
+                </div>
+             </label>    
             ))}
             </div>
             </div>
-            <div>
+
+            <div style={{flex:1, minWidth: 0}}>
             <h2>Resumes</h2>
-            <div style={{ maxHeight: 250, overflowY: "auto", border: "1px solid #444", padding: 8, flex: 1 }}>
+            <div className="list">
             {resumes.map((resume) => (
-           <label key={resume.resumeId} style={{display:"block"}}>
+           <label key={resume.resumeId} className="card">
              <input type="radio" name="resume" onChange={() => setResumeId(resume.resumeId)}/>
-              #{resume.resumeId}: {resume.preview}
+              <strong>Resume #{resume.resumeId}</strong>
+              <p>{resume.preview}...</p>
               </label>
             ))}
+            </div>
+            </div>
+            </div>
             
-            </div>
-            </div>
-            </div>
             <div style={{display: "flex", gap: "20px"}}>
             <div style={{flex: 1}}>
             <button onClick={handleDeleteJob}>
