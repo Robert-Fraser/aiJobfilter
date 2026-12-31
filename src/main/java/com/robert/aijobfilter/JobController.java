@@ -33,7 +33,7 @@ public class JobController {
 	@GetMapping("/jobList")
 	public List<Map<String, Object>> listJobs() {
 		return jobRepository.findAll().stream().map(job -> Map.<String, Object>of("jobId", job.getJobId(), "preview",
-				job.getRawJob().substring(0, Math.min(80, job.getRawJob().length())))).toList();
+				job.getRawJob().substring(0, Math.min(300, job.getRawJob().length())))).toList();
 
 	}
 

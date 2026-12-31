@@ -35,7 +35,12 @@ try{
       
 
       <div>
-      <textarea value={jobText} onChange={(submission) => setJobText(submission.target.value)} rows={10} /> 
+      <textarea 
+      placeholder="Paste job description here" 
+      value={jobText} 
+      onChange={(submission) => setJobText(submission.target.value)} 
+      rows={10} 
+      /> 
       </div>
       
       <div>

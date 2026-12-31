@@ -35,7 +35,13 @@ export default function ResumeForm({onResumeProcessed}){
         
 
         <div>
-        <textarea value={resumeText} onChange={(submission) => setResumeText(submission.target.value)} rows={10} />
+        <textarea 
+        placeholder="Paste your resume here"
+        value={resumeText} 
+        onChange={(submission) => setResumeText(submission.target.value)} 
+        rows={12} 
+        style={{}}
+        />
         </div>
         
         <div>

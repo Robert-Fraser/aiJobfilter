@@ -25,32 +25,47 @@ export default function Repository(){
     return(
     <div>
        <h2>Jobs</h2>
+       <div style={{display:"flex", flexDirection: "column", gap: "8px" }}>
        {jobs.map((job) => (
-        <div key={job.jobId}>
-        #{job.jobId}: {job.preview}{" "}
+        <div key={job.jobId} className="cardRepo">
+        <div className="cardRepoRow">
+        <div className="preview">#{job.jobId}: {job.preview}</div>
+        <div className="actions">
         <button onClick={() => viewJob(job.jobId)}>View</button>
+        <button onClick={() => setOpenJob(null)}>Close</button>
+        </div>
+        </div>
         {openJob?.jobId === job.jobId && (
             <>
             <pre style={{ whiteSpace: "pre-wrap"}}>{openJob.rawJob}</pre>
-            <button onClick={() => setOpenJob(null)}>Close</button>
+            
             </>
+            
         )}
-        
         </div>
+        
        ))}
+       </div>
        <h2>Resumes</h2>
+       <div style={{display:"flex", flexDirection: "column", gap: "8px" }}>
        {resumes.map((resume) => (
-        <div key={resume.resumeId}>
-        #{resume.resumeId}: {resume.preview}{" "}
+        <div key={resume.resumeId} className="cardRepo">
+        <div className="cardRepoRow">
+        <div className="preview">#{resume.resumeId}: {resume.preview}</div>
+        <div className="actions">
         <button onClick={() => viewResume(resume.resumeId)}>View</button>
+        <button onClick={() => setOpenResume(null)}>Close</button>
+        </div>
+        </div>
         {openResume?.resumeId === resume.resumeId && (
             <>
-            <pre Style={{ whiteSpace: "pre-wrap"}}>{openResume.rawResume}</pre>
-            <button onClick={() => setOpenResume(null)}>Close</button>
+            <pre style={{ whiteSpace: "pre-wrap"}}>{openResume.rawResume}</pre>
+            
             </>
         )}
         </div>
        ))}
+       </div>
        </div>
     );
 }

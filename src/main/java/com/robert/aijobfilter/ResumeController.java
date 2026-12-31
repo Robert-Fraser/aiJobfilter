@@ -34,7 +34,7 @@ public class ResumeController {
 	public List<Map<String, Object>> listResumes() {
 		return resumeRepository.findAll().stream()
 				.map(resume -> Map.<String, Object>of("resumeId", resume.getResumeId(), "preview",
-						resume.getRawResume().substring(0, Math.min(80, resume.getRawResume().length()))))
+						resume.getRawResume().substring(0, Math.min(300, resume.getRawResume().length()))))
 				.toList();
 
 	}
