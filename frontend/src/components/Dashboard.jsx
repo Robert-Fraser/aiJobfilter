@@ -53,7 +53,8 @@ export default function Dashboard({ refreshKey, onSelect }){
         
     return(
         <div >
-            <div style={{display: "flex", gap: "20px"}}>
+            <div style={{display: "flex", flexDirection: "row"}}>
+
             <div style={{flex: 1, minWidth: 0}}>
             <h2>Jobs</h2>
             <div className="list">
@@ -62,7 +63,7 @@ export default function Dashboard({ refreshKey, onSelect }){
                 <input type="radio" name="job" onChange={() => setJobId(job.jobId)}/>
                 <div>
                 <strong>Job #{job.jobId}</strong>
-                <p>{job.preview}...</p>
+                <p>{job.preview}</p>
                 </div>
              </label>    
             ))}
@@ -75,22 +76,25 @@ export default function Dashboard({ refreshKey, onSelect }){
             {resumes.map((resume) => (
            <label key={resume.resumeId} className="card">
              <input type="radio" name="resume" onChange={() => setResumeId(resume.resumeId)}/>
+              <div>
               <strong>Resume #{resume.resumeId}</strong>
-              <p>{resume.preview}...</p>
+              <p>{resume.preview}</p>
+              </div>
               </label>
             ))}
             </div>
             </div>
-            </div>
             
-            <div style={{display: "flex", gap: "20px"}}>
+            </div>
+
+            <div className="buttonArea" >
             <div style={{flex: 1}}>
-            <button onClick={handleDeleteJob}>
+            <button className="buttons" onClick={handleDeleteJob}>
                 Delete Selected Job
             </button>
             </div>
             <div style={{flex: 1}}>
-            <button onClick={handleDeleteResume}>
+            <button className="buttons" onClick={handleDeleteResume}>
                 Delete Selected Resume
             </button>
             </div>

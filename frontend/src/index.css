@@ -111,8 +111,10 @@ code {
 }
 
 .list {
-  max-height: 320px;
+  max-height: 30vw;
   overflow-y: auto;
+  margin-right:20px;
+  margin-left:20px;
 }
 
 .card {
@@ -120,12 +122,13 @@ code {
   gap:12px;
   align-items:flex-start;
   text-align:left;
-  padding: 14px 16px;
+  padding: 14px ;
   margin-bottom: 10px;
   background: #1f2028;
   border: 1px solid #33343f;
   border-radius:10px;
   cursor: pointer;
+  height:100%;
 
 
 }
@@ -134,8 +137,21 @@ code {
   border-color: #c084fc;
   background: #2a2238;
 }
-.card input { margin-top: 5px; } 
-.card p { margin: 4px 0 0; color: #a1a1aa;}
+
+.card input { 
+  margin-top: 5px; 
+}
+
+.card p { 
+  margin: 4px 0 0; 
+  display: -webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:4;
+  line-clamp:4;
+  overflow:hidden;
+  min-height:4lh;
+  color: #a1a1aa;
+}
 
 .cardRepo{
   display:flex;
@@ -175,4 +191,35 @@ code {
 
 .cardRepo pre{
   width: 100%;
+}
+
+.pasteArea{
+  display:flex;
+  justify-content: center;
+  height:20vw;
+  max-width:50vw;
+  padding: 16px;
+}
+
+.textBoxStyle{
+  resize: none;
+  box-sizing: border-box;
+  height: 100%;
+  width: 100%;
+ 
+  
+}
+
+.buttonArea{
+  display:flex;
+  justify-content: center;
+  height:45px;
+  max-width:100vw;
+  margin: 16px;
+  gap:20px;
+}
+.buttons{
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
 }

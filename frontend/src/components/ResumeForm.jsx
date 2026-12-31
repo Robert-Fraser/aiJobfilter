@@ -34,8 +34,9 @@ export default function ResumeForm({onResumeProcessed}){
     <form onSubmit={resumeTextHandler}>
         
 
-        <div>
+        <div className="pasteArea">
         <textarea 
+        className="textBoxStyle"
         placeholder="Paste your resume here"
         value={resumeText} 
         onChange={(submission) => setResumeText(submission.target.value)} 
@@ -44,8 +45,8 @@ export default function ResumeForm({onResumeProcessed}){
         />
         </div>
         
-        <div>
-        <button style={{width: "12vw"}} type = "submit" disabled={loading || !resumeText.trim}>
+        <div className="buttonArea">
+        <button className="buttons" style={{width: "12vw", flex:1}} type = "submit" disabled={loading || !resumeText.trim}>
             {loading ? "Processing..." : "Process Resume"}
 
         </button>

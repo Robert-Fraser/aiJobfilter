@@ -34,20 +34,23 @@ try{
 
       
 
-      <div>
-      <textarea 
+      <div className="pasteArea">
+      <textarea
+      className="textBoxStyle" 
       placeholder="Paste job description here" 
       value={jobText} 
       onChange={(submission) => setJobText(submission.target.value)} 
-      rows={10} 
       /> 
       </div>
       
-      <div>
-      <button style={{width: "12vw"}} type = "submit" disabled={loading || !jobText.trim}>
+
+      <div className="buttonArea">
+      
+      <button className="buttons" style={{width: "12vw", flex:1}} type = "submit" disabled={loading || !jobText.trim}>
         {loading ? "Processing..." : "Process Job   "} 
         
       </button>
+
       </div>
 
       
